@@ -1,0 +1,8 @@
+File Name,Type,Description,Lines of Code,Key Features
+app.R,Main Application,"Core Shiny application with UI and server logic, 5 tabs with comprehensive functionality",~400,"Interactive dashboard, reactive programming, multiple visualization types"
+utils/data_preprocessing.R,Utility Functions,"Data cleaning, missing value imputation, outlier handling, feature engineering",~300,"MICE imputation, IQR outlier detection, composite index creation"
+utils/visualization_functions.R,Utility Functions,"Interactive plots, maps, charts, correlation matrices, time series visualizations",~350,"Plotly integration, leaflet maps, correlation analysis, trend plots"
+utils/ml_models.R,Utility Functions,"Machine learning models, evaluation metrics, predictions, statistical tests",~400,"Multiple ML algorithms, cross-validation, feature importance, model diagnostics"
+project-report.md,Documentation,"Comprehensive project report with methodology, analysis, results, conclusions",~800,"Academic format, literature review, detailed methodology, findings"
+README.md,Documentation,"Complete project overview, setup instructions, technical details, user guide",~300,"Installation guide, feature overview, troubleshooting, academic alignment"
+install_packages.R,Setup Script,Automated installation of all required R packages and dependencies,~50,"One-click setup, comprehensive package coverage, error handling"

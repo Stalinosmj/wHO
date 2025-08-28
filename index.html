@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Development Indicators Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>World Development Indicators Dashboard</h1>
+                <p>Comprehensive analysis of global development metrics</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="dashboard-nav">
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="overview">Overview</button>
+                <button class="nav-tab" data-tab="explorer">Data Explorer</button>
+                <button class="nav-tab" data-tab="comparison">Country Comparison</button>
+                <button class="nav-tab" data-tab="models">Predictive Models</button>
+                <button class="nav-tab" data-tab="report">Report</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-content active">
+                <div class="section">
+                    <h2>Global Overview</h2>
+                    <div class="controls-panel">
+                        <div class="form-group">
+                            <label class="form-label" for="overview-indicator">Select Indicator:</label>
+                            <select id="overview-indicator" class="form-control">
+                                <option value="gdp_per_capita">GDP per capita</option>
+                                <option value="life_expectancy">Life expectancy</option>
+                                <option value="unemployment">Unemployment rate</option>
+                                <option value="co2_emissions">CO2 emissions</option>
+                                <option value="internet_users">Internet users (%)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Global Average GDP</h3>
+                        <div class="stat-value" id="avg-gdp">Loading...</div>
+                        <div class="stat-label">USD per capita</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Life Expectancy</h3>
+                        <div class="stat-value" id="avg-life">Loading...</div>
+                        <div class="stat-label">years</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Global Population</h3>
+                        <div class="stat-value" id="total-pop">Loading...</div>
+                        <div class="stat-label">billion people</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Internet Penetration</h3>
+                        <div class="stat-value" id="avg-internet">Loading...</div>
+                        <div class="stat-label">% of population</div>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <h3>Global Distribution by Selected Indicator</h3>
+                    <div class="chart-container" style="position: relative; height: 400px;">
+                        <canvas id="overviewChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Explorer Tab -->
+            <div id="explorer" class="tab-content">
+                <div class="section">
+                    <h2>Data Explorer</h2>
+                    <div class="controls-panel">
+                        <div class="form-group">
+                            <label class="form-label" for="country-filter">Filter by Country:</label>
+                            <select id="country-filter" class="form-control">
+                                <option value="">All Countries</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-table-section">
+                    <h3>Data Table</h3>
+                    <div class="table-container">
+                        <table id="dataTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Country</th>
+                                    <th>GDP per Capita</th>
+                                    <th>Life Expectancy</th>
+                                    <th>Population</th>
+                                    <th>Unemployment</th>
+                                    <th>CO2 Emissions</th>
+                                    <th>Internet Users</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dataTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="chart-grid">
+                    <div class="chart-section">
+                        <h3>Correlation Matrix</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="correlationChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-section">
+                        <h3>GDP vs Life Expectancy</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="scatterChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Country Comparison Tab -->
+            <div id="comparison" class="tab-content">
+                <div class="section">
+                    <h2>Country Comparison</h2>
+                    <div class="controls-panel">
+                        <div class="form-group">
+                            <label class="form-label">Select Countries to Compare:</label>
+                            <div class="country-checkboxes" id="countryCheckboxes">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-grid">
+                    <div class="chart-section">
+                        <h3>Multi-Indicator Comparison</h3>
+                        <div class="chart-container" style="position: relative; height: 400px;">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-section">
+                        <h3>GDP Comparison Over Time</h3>
+                        <div class="chart-container" style="position: relative; height: 400px;">
+                            <canvas id="timeSeriesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predictive Models Tab -->
+            <div id="models" class="tab-content">
+                <div class="section">
+                    <h2>Predictive Models</h2>
+                    <div class="controls-panel">
+                        <div class="form-group">
+                            <label class="form-label" for="predictor-var">Predictor Variable:</label>
+                            <select id="predictor-var" class="form-control">
+                                <option value="gdp_per_capita">GDP per capita</option>
+                                <option value="unemployment">Unemployment rate</option>
+                                <option value="co2_emissions">CO2 emissions</option>
+                                <option value="internet_users">Internet users (%)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="target-var">Target Variable:</label>
+                            <select id="target-var" class="form-control">
+                                <option value="life_expectancy">Life expectancy</option>
+                                <option value="gdp_per_capita">GDP per capita</option>
+                                <option value="unemployment">Unemployment rate</option>
+                            </select>
+                        </div>
+                        <button id="runModel" class="btn btn--primary">Run Model</button>
+                    </div>
+                </div>
+
+                <div class="model-results">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>R² Score</h3>
+                            <div class="stat-value" id="r2Score">-</div>
+                            <div class="stat-label">coefficient of determination</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>RMSE</h3>
+                            <div class="stat-value" id="rmseScore">-</div>
+                            <div class="stat-label">root mean square error</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-section">
+                        <h3>Model Visualization</h3>
+                        <div class="chart-container" style="position: relative; height: 400px;">
+                            <canvas id="modelChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="prediction-section">
+                        <h3>Make Prediction</h3>
+                        <div class="form-group">
+                            <label class="form-label" for="prediction-input">Enter value:</label>
+                            <input type="number" id="prediction-input" class="form-control" placeholder="Enter predictor value">
+                            <button id="makePrediction" class="btn btn--secondary">Predict</button>
+                        </div>
+                        <div id="predictionResult" class="prediction-result"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report Tab -->
+            <div id="report" class="tab-content">
+                <div class="section">
+                    <h2>Generate Report</h2>
+                    <div class="report-options">
+                        <h3>Select Visualizations to Include:</h3>
+                        <div class="checkbox-grid">
+                            <label><input type="checkbox" id="include-overview" checked> Overview Statistics</label>
+                            <label><input type="checkbox" id="include-correlation" checked> Correlation Analysis</label>
+                            <label><input type="checkbox" id="include-comparison" checked> Country Comparison</label>
+                            <label><input type="checkbox" id="include-model" checked> Predictive Model Results</label>
+                        </div>
+                        <button id="generateReport" class="btn btn--primary">Generate Report</button>
+                        <button id="downloadReport" class="btn btn--secondary">Download as Text</button>
+                    </div>
+                </div>
+
+                <div class="report-preview" id="reportPreview">
+                    <h3>Report Preview</h3>
+                    <div class="report-content" id="reportContent">
+                        <p>Click "Generate Report" to create a comprehensive analysis report.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading indicator -->
+        <div id="loadingIndicator" class="loading-indicator hidden">
+            <div class="spinner"></div>
+            <p>Processing data...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
